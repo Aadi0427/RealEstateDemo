@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nivara — AI-Powered Real Estate Ecosystem</title>
+  <meta
+    name="description"
+    content="Nivara unites AI-powered property search, mortgage, and title services in one seamless platform — and gives you up to 75% cash back on buyer's agent commission."
+  />
+  <meta name="theme-color" content="#ffffff" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23111214'/%3E%3Cpath d='M10 25V11h3.2l6.8 9.2V11H23v14h-3.1L13 15.7V25H10z' fill='%23c8ec58'/%3E%3C/svg%3E"
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Subtle Top Scroll Progress -->
+  <div class="scroll-rail" id="scrollRail" aria-hidden="true"></div>
+
+  <!-- FLOATING TOP BAR -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#top" class="brand" aria-label="Nivara Home">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-name">Nivara</span>
+      </a>
+
+      <nav class="header-pills" aria-label="Primary actions">
+        <a href="#how-it-works" class="nav-text-link">How it works</a>
+        <a href="#save-more" class="nav-text-link">Rewards</a>
+        <a href="#explore-map" class="nav-text-link">Explore map</a>
+        <button type="button" class="pill-btn pill-dark" id="openHelpBtn">Get help</button>
+        <button
+          type="button"
+          class="pill-btn pill-light menu-btn"
+          id="menuToggle"
+          aria-expanded="false"
+          aria-controls="navDrawer"
+          aria-label="Open navigation menu"
+        >
+          <span>Menu</span>
+          <span class="menu-dots" aria-hidden="true">
+            <i></i>
+            <i></i>
+          </span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- SLIDE-OVER NAVIGATION DRAWER -->
+  <div class="overlay" id="navOverlay" hidden>
+    <div class="overlay-backdrop" id="navBackdrop"></div>
+    <aside class="nav-drawer" id="navDrawer" role="dialog" aria-modal="true" aria-label="Site navigation">
+      <div class="drawer-top">
+        <span class="brand-name">Nivara</span>
+        <button type="button" class="circle-close" id="navClose" aria-label="Close menu">×</button>
+      </div>
+
+      <p class="drawer-kicker">AI-POWERED REAL ESTATE ECOSYSTEM</p>
+
+      <nav class="drawer-nav">
+        <a href="#top" data-drawer-link><span>01</span> Home &amp; Highlights <em>→</em></a>
+        <a href="#how-it-works" data-drawer-link><span>02</span> How it works <em>→</em></a>
+        <a href="#save-more" data-drawer-link><span>03</span> Save More &amp; Cash Back <em>→</em></a>
+        <a href="#explore-map" data-drawer-link><span>04</span> Explore Nearby Homes <em>→</em></a>
+        <a href="#future" data-drawer-link><span>05</span> Get Started <em>→</em></a>
+      </nav>
+
+      <div class="drawer-saved" id="drawerSaved" hidden>
+        <p class="drawer-kicker">YOUR SHORTLIST (<span id="savedCount">0</span>)</p>
+        <div class="drawer-saved-list" id="drawerSavedList"></div>
+      </div>
+
+      <div class="drawer-footer">
+        <div class="drawer-stat-card">
+          <span class="lime-dot" aria-hidden="true"></span>
+          <div>
+            <strong>Up to 75% cash back</strong>
+            <p>Bundle realty, mortgage &amp; title in one place.</p>
+          </div>
+        </div>
+        <div class="drawer-actions">
+          <button type="button" class="pill-btn pill-dark btn-wide" id="drawerSearchBtn">Explore AI listings</button>
+          <button type="button" class="pill-btn pill-lime btn-wide" id="drawerHelpBtn">Talk to an advisor</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <main id="top" class="page-shell">
+    <!-- ================================================================
+         01 / HERO — Rounded Full-Bleed Architectural Showcase + AR Pins
+         ================================================================ -->
+    <section class="hero-section">
+      <div class="hero-frame" id="heroFrame">
+        <div class="hero-bg" id="heroBg">
+          <img
+            src="./assets/hero-villa.jpg"
+            alt="Modern cantilevered luxury villa at twilight with illuminated glass walls and reflecting pool"
+            width="1408"
+            height="768"
+            loading="eager"
+            fetchpriority="high"
+          />
+          <div class="hero-scrim" aria-hidden="true"></div>
+        </div>
+
+        <div class="hero-grid">
+          <!-- Left Headline Lockup -->
+          <div class="hero-copy">
+            <div class="hero-badge reveal-now">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>AI Real Estate · Mortgage · Title</span>
+            </div>
+
+            <h1 class="hero-title reveal-now" style="--d: 0.08s">
+              Your Home<br />&amp; Savings
+            </h1>
+
+            <p class="hero-subtitle reveal-now" style="--d: 0.16s">
+              All-in-one platform that simplifies your homebuying journey — from search to closing — and gives you cash back for every Nivara service you use.
+            </p>
+
+            <div class="hero-cta-row reveal-now" style="--d: 0.24s">
+              <a href="#save-more" class="pill-btn pill-lime pill-lg">
+                <span>Get started</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </a>
+              <a href="#explore-map" class="pill-btn pill-glass pill-lg">Explore map</a>
+            </div>
+          </div>
+
+          <!-- Right Floating AR Cards & Price Pills -->
+          <div class="hero-visual-layer">
+            <!-- AR Perspective Price Pills -->
+            <button
+              type="button"
+              class="ar-price-pill pill-pos-1 float-slow"
+              data-open-property="oakridge-loft"
+              aria-label="View Oakridge Courtyard Loft priced at $427,000"
+            >
+              <span class="ar-dot" aria-hidden="true"></span>
+              <span>$427,000</span>
+              <span class="ar-tip" aria-hidden="true">Oakridge Loft · 2 BD →</span>
+            </button>
+
+            <button
+              type="button"
+              class="ar-price-pill pill-pos-2 float-slow-alt"
+              data-open-property="solis-terrace"
+              aria-label="View Solis Garden Residence priced at $580,750"
+            >
+              <span class="ar-dot" aria-hidden="true"></span>
+              <span>$580,750</span>
+              <span class="ar-tip" aria-hidden="true">Solis Residence · 3 BD →</span>
+            </button>
+
+            <!-- Stacked Tilted Property Cards -->
+            <div class="hero-card-stack" id="heroStack">
+              <article
+                class="mini-prop-card card-back"
+                role="button"
+                tabindex="0"
+                data-open-property="ridge-villa"
+                aria-label="Inspect Ridge Reflecting Villa"
+              >
+                <div class="mini-prop-thumb">
+                  <img src="./assets/ridge-house.jpg" alt="Ridge Reflecting Villa exterior at dusk" loading="eager" />
+                  <span class="mini-ai-tag">98% AI Match</span>
+                </div>
+                <div class="mini-prop-meta">
+                  <strong>$1,840,000</strong>
+                  <span>4 bed · 4 bath · 3,420 sqft</span>
+                </div>
+              </article>
+
+              <article
+                class="mini-prop-card card-front"
+                role="button"
+                tabindex="0"
+                data-open-property="courtyard-pavilion"
+                aria-label="Inspect Courtyard Pavilion"
+              >
+                <div class="mini-prop-thumb">
+                  <img src="./assets/courtyard-suite.jpg" alt="Sunlit minimalist courtyard suite interior" loading="eager" />
+                  <button
+                    type="button"
+                    class="mini-heart"
+                    data-fav-id="courtyard-pavilion"
+                    aria-label="Save Courtyard Pavilion"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                      <path d="M12 20.5s-7-4.5-9.2-8.7A5.4 5.4 0 0 1 12 6.1a5.4 5.4 0 0 1 9.2 5.7C19 16 12 20.5 12 20.5Z" />
+                    </svg>
+                  </button>
+                </div>
+                <div class="mini-prop-meta">
+                  <div class="mini-prop-row">
+                    <strong>$1,299,900</strong>
+                    <span class="lime-pill-xs">+$9.7K back</span>
+                  </div>
+                  <span>3 bed · 3 bath · 2,031 sqft</span>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- Subtle Bottom Floating Bar inside Hero -->
+        <div class="hero-bottom-strip">
+          <div class="hero-proof-chip">
+            <span class="proof-badge-num">1M+</span>
+            <span>verified listings analyzed daily</span>
+          </div>
+          <div class="hero-proof-chip hide-sm">
+            <span class="proof-badge-num accent-lime">75%</span>
+            <span>max buyer commission cash back</span>
+          </div>
+          <a href="#value-strip" class="scroll-hint" aria-label="Scroll down">
+            <span>Scroll to explore</span>
+            <i aria-hidden="true">↓</i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         02 / VALUE STATEMENT — Editorial Lead + Overlapping Circles
+         ================================================================ -->
+    <section class="value-section" id="value-strip">
+      <div class="container">
+        <p class="editorial-lead reveal">
+          Nivara unites <strong>real estate, mortgage, and title services</strong> in one platform, making homebuying seamless, transparent, and rewarding.
+        </p>
+
+        <div class="value-lower">
+          <!-- Overlapping Circular Photo Proof -->
+          <div class="circle-cluster reveal">
+            <div class="circle-wrap circle-left">
+              <img src="./assets/interior-dining.jpg" alt="Modern walnut kitchen and black marble island" loading="lazy" />
+              <button
+                type="button"
+                class="circle-float-badge"
+                data-open-property="walnut-atelier"
+                aria-label="Inspect Walnut Atelier Kitchen Home"
+              >
+                <span>$122,345</span>
+                <span class="home-icon-circle" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="m3 10.5 9-7 9 7V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z" />
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="circle-wrap circle-right">
+              <img src="./assets/sky-villa.jpg" alt="Double-height penthouse living room overlooking twilight skyline" loading="lazy" />
+              <button
+                type="button"
+                class="curved-dark-pill"
+                data-open-property="sky-penthouse"
+                aria-label="Browse 1M plus verified properties"
+              >
+                <span class="pill-mini-icon" aria-hidden="true">⌂</span>
+                <span>1M+ properties</span>
+              </button>
+              <button
+                type="button"
+                class="circle-action-arrow"
+                id="circleBrowseBtn"
+                aria-label="Browse all listings"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Compact Copy + Micro Stats -->
+          <div class="value-side reveal">
+            <p class="value-copy">
+              Say goodbye to multiple providers and hidden fees. Close with confidence and maximize your investment with AI-guided transparency at every step.
+            </p>
+            <div class="micro-metrics">
+              <div class="micro-metric">
+                <strong data-count="8400" data-prefix="$">$8,400</strong>
+                <span>Avg. cash back</span>
+              </div>
+              <div class="micro-metric">
+                <strong data-count="99.4" data-decimals="1" data-suffix="%">99.4%</strong>
+                <span>AI match accuracy</span>
+              </div>
+              <div class="micro-metric">
+                <strong>Zero</strong>
+                <span>Hidden fees</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         03 / HOW IT WORKS — Dark Architectural Sticky Scroll Showcase
+         ================================================================ -->
+    <section class="how-section" id="how-it-works">
+      <div class="dark-panel">
+        <div class="how-header reveal">
+          <h2 class="display-title light">How it works?</h2>
+          <p class="section-sub muted-light">Smart tools. Expert guidance. Real value.</p>
+        </div>
+
+        <div class="how-stage" id="howStage">
+          <!-- Centered Sticky Architectural Facade Column -->
+          <div class="facade-sticky-wrap" aria-hidden="true">
+            <div class="facade-tower">
+              <div class="facade-frame active" data-facade="0">
+                <img src="./assets/interior-living.jpg" alt="" loading="lazy" />
+                <div class="facade-overlay"></div>
+              </div>
+              <div class="facade-frame" data-facade="1">
+                <img src="./assets/sky-villa.jpg" alt="" loading="lazy" />
+                <div class="facade-overlay"></div>
+              </div>
+              <div class="facade-frame" data-facade="2">
+                <img src="./assets/ridge-house.jpg" alt="" loading="lazy" />
+                <div class="facade-overlay"></div>
+              </div>
+              <div class="facade-mullions">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <div class="facade-door">
+                <span></span>
+                <span></span>
+              </div>
+              <div class="facade-floor-tag" id="facadeFloorTag">01 / DISCOVER</div>
+              <div class="facade-rail" aria-hidden="true">
+                <span class="active"></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scroll-Revealing Tilted Floating Cards -->
+          <div class="how-cards-flow">
+            <!-- Step 1: Signature Lime Card (Left) -->
+            <div class="how-row align-left" data-step="0">
+              <article class="tilt-card card-lime tilt-left reveal-tilt">
+                <span class="tilt-step-badge">01 · AI Discovery</span>
+                <h3>Search smarter,<br />tour easier</h3>
+                <p>
+                  Discover personalized listings matched to your lifestyle and schedule private home tours directly through our AI-powered platform.
+                </p>
+                <button type="button" class="card-link" data-open-property="courtyard-pavilion">
+                  Explore listings <span aria-hidden="true">→</span>
+                </button>
+              </article>
+
+              <div class="floating-ambient-pill pill-ambient-right reveal">
+                <span class="lime-dot"></span>
+                <span>14 new matches today</span>
+              </div>
+            </div>
+
+            <!-- Step 2: Crisp White Card + Floating Mini Preview (Right) -->
+            <div class="how-row align-right" data-step="1">
+              <div class="floating-ambient-pill pill-ambient-left reveal">
+                <span class="mono-tag">AVG. SAVINGS</span>
+                <strong>$8,000+</strong>
+              </div>
+
+              <div class="tilt-card-group">
+                <article class="tilt-card card-white tilt-right reveal-tilt">
+                  <span class="tilt-step-badge muted">02 · Guidance</span>
+                  <h3>Connect with<br />an agent</h3>
+                  <p>
+                    Get up to 75% of the buyer's agent commission back — an average of $8,000 returned straight to you at closing.
+                  </p>
+                  <button type="button" class="card-link" data-open-help="true">
+                    Learn more <span aria-hidden="true">→</span>
+                  </button>
+                </article>
+                <div class="sticker-photo sticker-bottom-right" aria-hidden="true">
+                  <img src="./assets/sky-villa.jpg" alt="" loading="lazy" />
+                  <span class="sticker-play">AI</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3: Crisp White Card + Room Pin + Advisor Badge (Left) -->
+            <div class="how-row align-left" data-step="2">
+              <div class="tilt-card-group">
+                <article class="tilt-card card-white tilt-left-soft reveal-tilt">
+                  <span class="tilt-step-badge muted">03 · Seamless Closing</span>
+                  <h3>Close without<br />the chaos</h3>
+                  <p>
+                    Simplify your closing process with real estate, mortgage, and title services — tracked transparently all in one place.
+                  </p>
+                  <button type="button" class="card-link" data-open-help="true">
+                    Connect with an agent <span aria-hidden="true">→</span>
+                  </button>
+                </article>
+                <div class="sticker-photo sticker-room" aria-hidden="true">
+                  <img src="./assets/interior-dining.jpg" alt="" loading="lazy" />
+                </div>
+              </div>
+
+              <div class="advisor-cluster reveal">
+                <div class="advisor-avatar-badge">
+                  <span class="avatar-ring">NV</span>
+                  <div>
+                    <strong>Dedicated Advisor</strong>
+                    <span>Online · Replies in 2m</span>
+                  </div>
+                </div>
+                <div class="room-pill">
+                  <span>Room 202</span>
+                  <span class="room-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm-7 8a7 7 0 0 1 14 0" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         04 / SAVE MORE — Interactive 50/50 Card Deck + Cashback Calc
+         ================================================================ -->
+    <section class="save-section" id="save-more">
+      <div class="container">
+        <div class="save-header reveal">
+          <h2 class="display-title">Save more</h2>
+          <p class="section-sub">Get rewarded with thousands back when you choose Nivara</p>
+        </div>
+
+        <div class="deck-shell reveal" id="saveDeck" tabindex="0" aria-label="Savings benefits slider">
+          <div class="deck-viewport">
+            <!-- Slide 01 -->
+            <div class="deck-slide is-active" data-slide="0" aria-hidden="false">
+              <div class="deck-media">
+                <img src="./assets/sky-villa.jpg" alt="Modern glass penthouse living room at twilight" loading="lazy" />
+                <div class="deck-float-card">
+                  <span class="lime-search-badge" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <circle cx="11" cy="11" r="6" />
+                      <path d="m20 20-4.2-4.2" />
+                    </svg>
+                  </span>
+                  <img src="./assets/interior-living.jpg" alt="" />
+                  <div>
+                    <strong>$1,299,900</strong>
+                    <span>3 bed · 3 bath · 2,031 sqft</span>
+                  </div>
+                </div>
+                <span class="deck-pill-dark">Commission back</span>
+              </div>
+
+              <div class="deck-copy bg-pastel-lime">
+                <h3 class="deck-title">Homebuyers deserve more — and we make it happen.</h3>
+                <div class="deck-bottom">
+                  <div class="deck-controls">
+                    <button type="button" class="step-dot is-current" data-goto="0" aria-label="Go to slide 1">01</button>
+                    <button type="button" class="step-dot" data-goto="1" aria-label="Go to slide 2">02</button>
+                    <button type="button" class="step-dot" data-goto="2" aria-label="Go to slide 3">03</button>
+                  </div>
+                  <p>
+                    Find your home faster and smarter with Nivara — and get up to 75% of your buyer's agent commission back at closing.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 02 -->
+            <div class="deck-slide" data-slide="1" aria-hidden="true">
+              <div class="deck-media">
+                <img src="./assets/ridge-house.jpg" alt="Contemporary twilight residence with infinity pool" loading="lazy" />
+                <span class="deck-pill-top-left">
+                  <span class="ar-dot"></span> $122,345
+                </span>
+                <span class="deck-pill-lime-loc">
+                  <span>Gurugram</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z" />
+                    <circle cx="12" cy="11" r="2.2" />
+                  </svg>
+                </span>
+                <span class="deck-pill-white">
+                  <span class="tiny-icon">▤</span> Fast Homebuying
+                </span>
+              </div>
+
+              <div class="deck-copy bg-soft-gray">
+                <h3 class="deck-title">Start with Nivara Realty — Get 25% Back</h3>
+                <div class="deck-bottom">
+                  <div class="deck-controls">
+                    <button type="button" class="step-dot" data-goto="0" aria-label="Go to slide 1">01</button>
+                    <button type="button" class="step-dot is-current" data-goto="1" aria-label="Go to slide 2">02</button>
+                    <button type="button" class="step-dot" data-goto="2" aria-label="Go to slide 3">03</button>
+                  </div>
+                  <p>
+                    Use our realty services to purchase your home and earn 25% of the buyer's agent commission straight at closing.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 03 -->
+            <div class="deck-slide" data-slide="2" aria-hidden="true">
+              <div class="deck-media">
+                <img src="./assets/interior-dining.jpg" alt="Minimalist dark marble kitchen and garden view" loading="lazy" />
+                <div class="deck-inset-photo">
+                  <img src="./assets/courtyard-suite.jpg" alt="" />
+                </div>
+                <div class="deck-inset-chip">
+                  <span class="chip-avatar">AI</span>
+                  <span>Smart Pre-Approval</span>
+                </div>
+                <button type="button" class="deck-pill-lime-cta" data-open-help="true">
+                  <span>✦</span> Get Rewards
+                </button>
+              </div>
+
+              <div class="deck-copy bg-pastel-lime">
+                <h3 class="deck-title">Add Mortgage Services — Unlock 50% Cash Back</h3>
+                <div class="deck-bottom">
+                  <div class="deck-controls">
+                    <button type="button" class="step-dot" data-goto="0" aria-label="Go to slide 1">01</button>
+                    <button type="button" class="step-dot" data-goto="1" aria-label="Go to slide 2">02</button>
+                    <button type="button" class="step-dot is-current" data-goto="2" aria-label="Go to slide 3">03</button>
+                  </div>
+                  <p>
+                    Use Nivara for both buying and financing your home to maximize cash back rewards and simplify every closing step.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="deck-nav-bar">
+            <div class="deck-progress" aria-hidden="true">
+              <div class="deck-progress-fill" id="deckProgressFill"></div>
+            </div>
+            <div class="deck-nav-arrows">
+              <button type="button" class="deck-arrow" id="deckPrev" aria-label="Previous savings slide">←</button>
+              <button type="button" class="deck-arrow" id="deckNext" aria-label="Next savings slide">→</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Cash Back Estimator Strip -->
+        <div class="cashback-calc reveal" aria-label="Interactive cash back calculator">
+          <div class="calc-left">
+            <div class="calc-label-row">
+              <span class="calc-kicker">ESTIMATE YOUR CASH BACK</span>
+              <strong class="calc-price" id="calcPriceOut">$850,000</strong>
+            </div>
+            <input
+              type="range"
+              id="calcRange"
+              min="300000"
+              max="3000000"
+              step="25000"
+              value="850000"
+              aria-label="Home purchase price"
+            />
+            <div class="calc-ticks">
+              <span>$300K</span>
+              <span>$1.5M</span>
+              <span>$3.0M</span>
+            </div>
+          </div>
+
+          <div class="calc-bundles" role="group" aria-label="Select Nivara services">
+            <button type="button" class="bundle-chip is-on" data-bundle="realty" data-rate="0.25">
+              <span>Realty</span><em>25%</em>
+            </button>
+            <button type="button" class="bundle-chip is-on" data-bundle="mortgage" data-rate="0.25">
+              <span>Mortgage</span><em>+25%</em>
+            </button>
+            <button type="button" class="bundle-chip" data-bundle="title" data-rate="0.25">
+              <span>Title</span><em>+25%</em>
+            </button>
+          </div>
+
+          <div class="calc-output">
+            <span class="calc-out-label">Estimated Reward (<span id="calcPct">50%</span> back)</span>
+            <strong class="calc-reward" id="calcReward">$10,625</strong>
+            <button type="button" class="calc-lock-btn" id="lockEstimateBtn">Lock estimate →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         05 / EXPLORE NEARBY HOMES — Dark Interactive City Map
+         ================================================================ -->
+    <section class="map-section" id="explore-map">
+      <div class="map-panel reveal">
+        <!-- Procedural High-DPI Dark City Street Map -->
+        <svg
+          class="map-svg"
+          viewBox="0 0 1440 760"
+          preserveAspectRatio="xMidYMid slice"
+          aria-hidden="true"
+        >
+          <defs>
+            <radialGradient id="mapGlow" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stop-color="#282a2d" stop-opacity="0.7" />
+              <stop offset="100%" stop-color="#141516" stop-opacity="1" />
+            </radialGradient>
+            <linearGradient id="riverGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0e0f10" />
+              <stop offset="100%" stop-color="#111315" />
+            </linearGradient>
+          </defs>
+          <rect width="1440" height="760" fill="url(#mapGlow)" />
+
+          <!-- Subtle River / Greenbelt Curve -->
+          <path d="M-40 540 C240 460, 420 620, 740 420 C1020 250, 1180 340, 1480 180 L1480 260 C1180 420, 1020 330, 740 500 C420 700, 240 540, -40 620 Z" fill="url(#riverGrad)" />
+
+          <!-- Secondary City Block Grid -->
+          <g stroke="#2c2e31" stroke-width="1.4" opacity="0.65">
+            <path d="M0 110 L1440 160 M0 210 L1440 130 M0 320 L1440 410 M0 460 L1440 310 M0 590 L1440 520 M0 680 L1440 640" />
+            <path d="M120 0 L190 760 M280 0 L210 760 M420 0 L490 760 M600 0 L540 760 M760 0 L840 760 M940 0 L880 760 M1120 0 L1060 760 M1290 0 L1350 760" />
+          </g>
+
+          <!-- Diagonal Avenues -->
+          <g stroke="#323539" stroke-width="2.6" opacity="0.85" fill="none">
+            <path d="M-50 280 Q320 240 620 420 T1500 540" />
+            <path d="M180 -30 Q520 300 720 380 T1320 790" />
+            <path d="M-40 700 Q460 440 820 250 T1490 40" />
+            <path d="M900 -20 Q780 280 680 420 T440 790" />
+          </g>
+
+          <!-- Ring Road & Major Highways -->
+          <g stroke="#3f4247" stroke-width="5" opacity="0.88" fill="none">
+            <circle cx="720" cy="390" r="240" />
+            <circle cx="720" cy="390" r="430" opacity="0.45" stroke-width="3" />
+            <path d="M-40 390 L1480 390" opacity="0.5" stroke-width="4" />
+            <path d="M720 -40 L720 800" opacity="0.45" stroke-width="4" />
+            <path d="M140 780 Q500 540 720 390 Q980 210 1320 -20" stroke="#4a4e54" stroke-width="6" />
+          </g>
+
+          <!-- Subtle Micro Street Crossings -->
+          <g stroke="#242628" stroke-width="1" opacity="0.9">
+            <path d="M80 60 L260 180 M310 90 L480 240 M1000 120 L1210 260 M1050 480 L1320 620 M160 420 L380 560 M520 600 L760 720" />
+          </g>
+
+          <!-- Ambient Radar Rings -->
+          <circle cx="720" cy="380" r="110" fill="none" stroke="#c8ec58" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="6 8" />
+        </svg>
+
+        <!-- Center Headline Overlay -->
+        <div class="map-center-copy">
+          <h2 class="display-title light">Explore Nearby Homes</h2>
+          <p class="section-sub muted-light">Browse available homes near you and explore listings in your favorite areas.</p>
+          <button type="button" class="pill-btn pill-white-glow pill-lg" id="mapExploreBtn">
+            <span class="pulse-dot lime-bg" aria-hidden="true"></span>
+            <span>Get started</span>
+          </button>
+        </div>
+
+        <!-- Interactive Floating Price Pills -->
+        <button type="button" class="map-pin mp-1" data-cat="under500" data-open-property="oakridge-loft">
+          $427,000
+        </button>
+        <button type="button" class="map-pin mp-2" data-cat="luxury" data-open-property="solis-terrace">
+          $580,750
+        </button>
+        <button type="button" class="map-pin mp-3" data-cat="under500" data-open-property="cedar-studio">
+          $385,000
+        </button>
+        <button type="button" class="map-pin mp-4" data-cat="under500" data-open-property="parkside-flat">
+          $312,500
+        </button>
+        <button type="button" class="map-pin mp-5" data-cat="under500" data-open-property="oakridge-loft">
+          $427,000
+        </button>
+        <button type="button" class="map-pin mp-6" data-cat="luxury" data-open-property="walnut-atelier">
+          $512,000
+        </button>
+
+        <!-- Interactive Photo Map Cards -->
+        <button type="button" class="map-photo-card mpc-1" data-cat="ai under500" data-open-property="oakridge-loft">
+          <span class="mpc-badge">
+            <strong>$122,345</strong>
+            <i>⌂</i>
+          </span>
+          <img src="./assets/interior-living.jpg" alt="Oakridge loft interior" loading="lazy" />
+        </button>
+
+        <button type="button" class="map-photo-card mpc-2" data-cat="ai luxury" data-open-property="sky-penthouse">
+          <span class="mpc-badge">
+            <strong>$689,000</strong>
+            <i>⌂</i>
+          </span>
+          <img src="./assets/sky-villa.jpg" alt="Skyline penthouse interior" loading="lazy" />
+        </button>
+
+        <button type="button" class="map-photo-card mpc-3" data-cat="ai luxury" data-open-property="courtyard-pavilion">
+          <span class="mpc-badge">
+            <strong>$1,299,900</strong>
+            <i>⌂</i>
+          </span>
+          <img src="./assets/courtyard-suite.jpg" alt="Courtyard pavilion bedroom" loading="lazy" />
+        </button>
+
+        <!-- Corner Live Coordinates Meta -->
+        <div class="map-meta-top" aria-hidden="true">
+          <span class="map-live-pill"><i class="pulse-dot"></i> Live AI Map Feed</span>
+          <span class="map-coords">28.4595° N · 77.0266° E</span>
+        </div>
+
+        <!-- Bottom Filter Chips -->
+        <div class="map-filters" role="group" aria-label="Filter nearby homes">
+          <button type="button" class="map-filter-btn is-active" data-map-filter="all">All Homes</button>
+          <button type="button" class="map-filter-btn" data-map-filter="under500">Under $500K</button>
+          <button type="button" class="map-filter-btn" data-map-filter="luxury">Luxury</button>
+          <button type="button" class="map-filter-btn" data-map-filter="ai">✦ AI Top Match</button>
+          <span class="map-count-pill" id="mapCountPill">9 shown</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         06 / SCROLL-EXPANDING REVEAL CTA — Future of Homebuying
+         ================================================================ -->
+    <section class="future-section" id="future">
+      <div class="container future-top reveal">
+        <h2 class="display-title future-title">
+          The Future of<br />Homebuying Is Here
+        </h2>
+        <div class="future-cta-col">
+          <p>
+            Discover a smarter way to buy real estate with AI. Explore homes and experience next-gen homebuying.
+          </p>
+          <button type="button" class="pill-btn pill-dark pill-lg" id="futureCtaBtn">
+            Get started
+          </button>
+        </div>
+      </div>
+
+      <!-- Expanding Center House Image flanked by Infinite Marquee -->
+      <div class="expand-stage" id="expandStage">
+        <div class="marquee-track" aria-hidden="true">
+          <div class="marquee-inner">
+            <span>Nivara</span>
+            <span>Nivara</span>
+            <span>Nivara</span>
+            <span>Nivara</span>
+            <span>Nivara</span>
+            <span>Nivara</span>
+            <span>Nivara</span>
+            <span>Nivara</span>
+          </div>
+        </div>
+
+        <div class="expand-card" id="expandCard">
+          <img
+            src="./assets/ridge-house.jpg"
+            alt="Architectural modern residence surrounded by greenery at dusk"
+            loading="lazy"
+          />
+          <div class="expand-card-caption">
+            <span class="lime-pill-xs">AI Concierge Ready</span>
+            <p>From first tour to keys in hand — one calm workflow.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================================================================
+       07 / MONUMENTAL EDITORIAL FOOTER
+       ================================================================ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <!-- Giant Wordmark + Pill Kitchen Photo Row -->
+      <div class="footer-hero-row">
+        <div class="footer-wordmark" aria-hidden="true">Nivara<span class="footer-accent-dot">.</span></div>
+        <button
+          type="button"
+          class="footer-pill-photo"
+          data-open-property="walnut-atelier"
+          aria-label="Explore Walnut Atelier Residence"
+        >
+          <img src="./assets/interior-dining.jpg" alt="Warm walnut dining room and kitchen interior" loading="lazy" />
+          <span class="footer-pill-cta" aria-hidden="true">
+            <span>Tour interiors</span>
+            <i>↗</i>
+          </span>
+        </button>
+      </div>
+
+      <!-- Bottom Socials, Links & Sitonix Credit -->
+      <div class="footer-bottom">
+        <div class="social-row" aria-label="Social media links">
+          <a href="#top" class="social-btn" aria-label="X">𝕏</a>
+          <a href="#top" class="social-btn" aria-label="Facebook">f</a>
+          <a href="#top" class="social-btn" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="4" y="4" width="16" height="16" rx="4.5" />
+              <circle cx="12" cy="12" r="3.6" />
+              <circle cx="17.2" cy="6.8" r="0.8" fill="currentColor" />
+            </svg>
+          </a>
+          <a href="#top" class="social-btn" aria-label="LinkedIn">in</a>
+          <a href="#top" class="social-btn" aria-label="YouTube">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M21 8.5a2.5 2.5 0 0 0-1.76-1.77C17.68 6.3 12 6.3 12 6.3s-5.68 0-7.24.43A2.5 2.5 0 0 0 3 8.5 26 26 0 0 0 2.6 12a26 26 0 0 0 .4 3.5 2.5 2.5 0 0 0 1.76 1.77c1.56.43 7.24.43 7.24.43s5.68 0 7.24-.43A2.5 2.5 0 0 0 21 15.5a26 26 0 0 0 .4-3.5 26 26 0 0 0-.4-3.5ZM10.2 14.5v-5l4.4 2.5-4.4 2.5Z" />
+            </svg>
+          </a>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#how-it-works">All Services</a>
+          <a href="#explore-map">Search</a>
+          <a href="#save-more">Rewards</a>
+          <a href="#future">About</a>
+          <button type="button" class="footer-link-btn" id="openPrivacyBtn">Privacy Policy</button>
+          <button type="button" class="footer-link-btn" id="openTermsBtn">Terms of Service</button>
+        </nav>
+      </div>
+
+      <div class="footer-credit-bar">
+        <span>© <span id="year">2026</span> Nivara Technologies. Showcase concept for portfolio demonstration.</span>
+        <a
+          href="https://sitonix.in"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="sitonix-credit"
+          aria-label="Demo crafted by Sitonix"
+        >
+          <span>Demo crafted by</span>
+          <span class="sitonix-logo-pill">
+            <img src="./assets/sitonix-logo.webp" alt="Sitonix" class="sitonix-logo-img" />
+          </span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================================================================
+       PROPERTY DOSSIER DRAWER
+       ================================================================ -->
+  <div class="overlay" id="propertyOverlay" hidden>
+    <div class="overlay-backdrop" id="propertyBackdrop"></div>
+    <aside class="property-drawer" role="dialog" aria-modal="true" aria-labelledby="propTitle">
+      <button type="button" class="circle-close prop-close" id="propertyClose" aria-label="Close property details">×</button>
+      <div class="prop-hero">
+        <img id="propImg" src="" alt="" />
+        <span class="prop-ai-pill" id="propMatch">98% AI Match</span>
+        <button type="button" class="mini-heart prop-heart" id="propFavBtn" aria-label="Save property">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M12 20.5s-7-4.5-9.2-8.7A5.4 5.4 0 0 1 12 6.1a5.4 5.4 0 0 1 9.2 5.7C19 16 12 20.5 12 20.5Z" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="prop-body">
+        <div class="prop-price-row">
+          <div>
+            <span class="prop-location" id="propLocation"></span>
+            <h3 id="propTitle"></h3>
+          </div>
+          <div class="prop-price-block">
+            <strong id="propPrice"></strong>
+            <span class="lime-pill-xs" id="propCashback"></span>
+          </div>
+        </div>
+
+        <p id="propDesc" class="prop-desc"></p>
+
+        <div class="prop-specs" id="propSpecs"></div>
+
+        <div class="prop-tour-box">
+          <h4>Schedule an instant AI-assisted tour</h4>
+          <form id="tourForm" class="tour-form">
+            <input type="text" id="tourName" placeholder="Your full name" required />
+            <input type="email" id="tourEmail" placeholder="Email address" required />
+            <select id="tourMode" aria-label="Tour type">
+              <option value="In-person private tour">In-person private tour</option>
+              <option value="Live video walkthrough">Live video walkthrough</option>
+              <option value="Mortgage + Cashback consult">Mortgage + Cashback consult</option>
+            </select>
+            <button type="submit" class="pill-btn pill-lime btn-wide pill-lg">Request Tour &amp; Lock Reward →</button>
+          </form>
+          <p class="form-msg" id="tourMsg" aria-live="polite"></p>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ================================================================
+       GET HELP / ADVISOR MODAL
+       ================================================================ -->
+  <div class="overlay" id="helpOverlay" hidden>
+    <div class="overlay-backdrop" id="helpBackdrop"></div>
+    <div class="help-modal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <button type="button" class="circle-close modal-close" id="helpClose" aria-label="Close modal">×</button>
+      <span class="lime-pill-xs">Live Advisor · Replies in ~2 mins</span>
+      <h3 id="helpTitle">Talk to a Nivara Expert</h3>
+      <p>Questions about buying, mortgages, or unlocking up to 75% commission cash back? Tell us what you're looking for.</p>
+
+      <form id="helpForm" class="help-form">
+        <div class="form-two">
+          <input type="text" id="helpName" placeholder="Full name" required />
+          <input type="email" id="helpEmail" placeholder="Email address" required />
+        </div>
+        <select id="helpTopic" aria-label="How can we help">
+          <option value="Buy a home + cashback">Buy a home + get cashback</option>
+          <option value="Mortgage pre-approval">Get mortgage pre-approval</option>
+          <option value="Bundle all 3 services">Bundle Realty + Mortgage + Title</option>
+          <option value="Sell my property">Sell my property</option>
+        </select>
+        <textarea id="helpNote" rows="3" placeholder="Preferred area, budget, or timeline..."></textarea>
+        <button type="submit" class="pill-btn pill-dark btn-wide pill-lg">Connect with an advisor →</button>
+      </form>
+      <p class="form-msg" id="helpMsg" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- INFO LEGAL MODAL -->
+  <div class="overlay" id="legalOverlay" hidden>
+    <div class="overlay-backdrop" id="legalBackdrop"></div>
+    <div class="help-modal" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
+      <button type="button" class="circle-close modal-close" id="legalClose" aria-label="Close legal info">×</button>
+      <span class="lime-pill-xs">Showcase Disclosure</span>
+      <h3 id="legalTitle">Privacy &amp; Terms</h3>
+      <p id="legalBody"></p>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-hidden="true">
+    <span class="lime-dot" aria-hidden="true"></span>
+    <span id="toastText">Saved to shortlist</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
